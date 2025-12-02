@@ -17,13 +17,23 @@ from aiogram.types import (
 )
 import json
 import os
+from dotenv import load_dotenv
+
+
+# ─────────────────────────────────────────────
+# ЗАГРУЗКА .env
+# ─────────────────────────────────────────────
+load_dotenv()
 
 
 # ─────────────────────────────────────────────
 # НАСТРОЙКИ
 # ─────────────────────────────────────────────
-BOT_TOKEN = os.getenv("TELEGRAM_TOKEN")
-ADMIN_IDS = [123456789]
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+
+# Читаем админ IDs из переменной окружения
+ADMIN_IDS_STR = os.getenv("ADMIN_IDS", "")
+ADMIN_IDS = [int(admin_id.strip()) for admin_id in ADMIN_IDS_STR.split(",") if admin_id.strip()]
 
 logging.basicConfig(level=logging.INFO)
 
