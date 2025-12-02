@@ -23,7 +23,7 @@ import os
 # НАСТРОЙКИ
 # ─────────────────────────────────────────────
 BOT_TOKEN = os.getenv("TELEGRAM_TOKEN")
-ADMIN_IDS = [923499545]
+ADMIN_IDS = [123456789]
 
 logging.basicConfig(level=logging.INFO)
 
